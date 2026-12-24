@@ -1,0 +1,17 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Мои приложения</title><link rel="stylesheet" href="style.css">
+<body><main>
+<header><b><i>✦</i> Mini Apps</b><button id="manage">Изменить</button></header>
+<h1>Мои приложения</h1>
+<nav><button data-tab="all">Все</button><button data-tab="fav">Избранное</button><button data-tab="recent">Недавние</button></nav>
+<div id="grid"></div><p id="status" role="status">Загрузка…</p>
+</main>
+<section hidden><header><button id="back">‹ Каталог</button><b id="title"></b></header><iframe title="Приложение" referrerpolicy="no-referrer"></iframe></section>
+<dialog><form><header><b id="heading">Личное приложение</b><button type="button" id="cancel">Закрыть</button></header>
+<label>Название<input name="name" required maxlength="36" placeholder="Например, Заметки"></label>
+<label>Описание<input name="description" maxlength="64" placeholder="Необязательно"></label>
+<label>Ссылка HTTPS<input name="url" type="url" required maxlength="320" placeholder="https://"></label>
+<div class="pair"><label>Значок<select name="icon"><option>📝</option><option>📅</option><option>💰</option><option>🎁</option><option>📚</option><option>⭐</option><option>🚀</option><option>🎨</option></select></label>
+<label>Цвет<select name="color"><option value="blue">Голубой</option><option value="mint">Мятный</option><option value="violet">Сиреневый</option><option value="peach">Персиковый</option></select></label></div>
+<p>Личная ссылка откроется отдельно. Не добавляйте пароли и секретные ключи.</p><p id="error" role="alert"></p>
+<button class="save">Сохранить</button><button type="button" id="remove">Удалить из каталога</button></form></dialog>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="app.js"></script></body></html>
