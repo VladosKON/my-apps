@@ -3,6 +3,8 @@ let base=[],state={personal:[],fav:[],recent:[],order:[]},tab='all',edit=false,c
 const form=$('form'),dialog=$('dialog'),frame=$('iframe')
 const theme=()=>document.body.classList.toggle('dark',tg?.colorScheme==='dark'||(!cloud&&matchMedia('(prefers-color-scheme:dark)').matches))
 theme();tg?.onEvent('themeChanged',theme);tg?.ready();tg?.expand()
+import {setupShortcut} from './shortcut.mjs'
+setupShortcut(tg,$('#shortcut'),$('#shortcutNote'))
 const call=(method,...args)=>new Promise((resolve,reject)=>tg.CloudStorage[method](...args,(err,v)=>err||v===false?reject(Error('Telegram недоступен')):resolve(v)))
 const status=msg=>$('#status').textContent=msg
 const hint=()=>status(cloud?'Личные настройки · Telegram':'Личные настройки сохраняются в этом браузере')
